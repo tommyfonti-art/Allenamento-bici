@@ -3018,7 +3018,7 @@ input,select,textarea{font-size:16px !important;}
         var nameLines = pcWrap((ex.ss ? '[SS] ' : '') + ex.nome, true, 11, PW - 2*M - pcW(tgt, false, 10) - 14);
         var noteLines = ex.nota ? pcWrap(ex.nota, false, 9, PW - 2*M) : [];
         var memoLines = ex.memo ? pcWrap('Note: ' + ex.memo, false, 10, PW - 2*M - 10) : [];
-        var h = nameLines.length * 14 + noteLines.length * 12 + (ex.semplice ? 0 : 54) + (memoLines.length ? memoLines.length * 13 + 8 : 0) + 18;
+        var h = nameLines.length * 14 + noteLines.length * 12 + (ex.semplice ? 0 : (ex.conv ? 71 : 54)) + (memoLines.length ? memoLines.length * 13 + 8 : 0) + 18;
         if(y + h > PH - M - 16) startPage(sc.nome + ' (continua)', '', false);
         var top = y;
         nameLines.forEach(function(l, i){ text(M, y + 11 + i * 14, l, 11, true); });
@@ -3032,7 +3032,15 @@ input,select,textarea{font-size:16px !important;}
           text(M + 6, y + 11.5, 'Serie', 9, true, MUT);
           ex.sets.forEach(function(st, i){ text(M + 84 + cw * i + 6, y + 11.5, ex.lr ? (Math.floor(i / 2) + 1) + (i % 2 ? ' Dx' : ' Sx') : String(i + 1), 9, true, MUT); });
           y += 16;
-          [['Ripetizioni', 'r'], [(ex.conv === 'lb2kg' ? 'Libbre' : 'Kg'), 'w']].forEach(function(rw){
+          var righe = [['Ripetizioni', 'r'], [(ex.conv === 'lb2kg' ? 'Libbre' : 'Kg'), 'w']];
+          if(ex.conv){
+            ex.sets.forEach(function(st){
+              var v = parseFloat(String(st.w).replace(',', '.'));
+              st.c = (v > 0) ? String(Math.round((ex.conv === 'kg2lb' ? v * 2.20462 : v / 2.20462) * 10) / 10) : '';
+            });
+            righe.push([(ex.conv === 'lb2kg' ? 'Kg' : 'Libbre'), 'c']);
+          }
+          righe.forEach(function(rw){
             text(M + 6, y + 12, rw[0], 10, false, MUT);
             ex.sets.forEach(function(st, i){
               var v = st[rw[1]];
