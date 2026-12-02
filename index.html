@@ -37,6 +37,14 @@ h1,h2,h3{font-family:'Oswald',system-ui,sans-serif; letter-spacing:.01em; text-w
 a{color:var(--accent-ink)}
 button{font:inherit; cursor:pointer;}
 .wrap{max-width:720px; margin:0 auto;}
+/* iPad e Mac (2 dicembre): tutto più grande; da 1100 px gli esercizi stanno su due colonne */
+@media (min-width:760px){ .wrap{zoom:1.12;} }
+@media (min-width:1100px){
+  .wrap{max-width:1120px; zoom:1.12;}
+  #exercise-list, #physio-list{display:grid; grid-template-columns:1fr 1fr; column-gap:28px; align-items:start;}
+  #exercise-list > .empty, #physio-list > .empty{grid-column:1 / -1;}
+  #exercise-list > .exercise{margin-top:12px !important; padding-top:12px !important; border-top:1px solid var(--border) !important;}
+}
 
 /* header */
 .topbar{position:sticky; top:0; z-index:20; background:var(--bg); padding-top:calc(env(safe-area-inset-top,0px) + 14px); padding-bottom:10px; border-bottom:1px solid var(--border);}
